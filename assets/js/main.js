@@ -3,6 +3,50 @@
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Theme toggle --------------------------------------------------------- */
+  const root = document.documentElement;
+  const themeButton = document.getElementById("theme-toggle");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const colorQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  const readSaved = () => {
+    try {
+      const value = localStorage.getItem("theme");
+      return value === "light" || value === "dark" ? value : null;
+    } catch (error) { return null; }
+  };
+
+  const applyTheme = (theme, animate) => {
+    if (animate && !reduceMotion) {
+      root.classList.add("theme-switching");
+      clearTimeout(applyTheme.timer);
+      applyTheme.timer = setTimeout(() => root.classList.remove("theme-switching"), 300);
+    }
+    root.setAttribute("data-theme", theme);
+    if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#0F1113" : "#F1F2EF");
+    if (themeButton) {
+      const label = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+      themeButton.setAttribute("aria-label", label);
+      themeButton.setAttribute("title", label);
+    }
+  };
+
+  applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light", false);
+
+  if (themeButton) {
+    themeButton.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next, true);
+      try { localStorage.setItem("theme", next); } catch (error) { /* storage unavailable */ }
+    });
+  }
+
+  // Until the visitor picks a theme, follow the system setting live.
+  const onSystemChange = (event) => {
+    if (!readSaved()) applyTheme(event.matches ? "dark" : "light", true);
+  };
+  if (colorQuery.addEventListener) colorQuery.addEventListener("change", onSystemChange);
+  else if (colorQuery.addListener) colorQuery.addListener(onSystemChange);
+
   /* Mobile menu ---------------------------------------------------------- */
   const menuButton = document.querySelector(".menu-toggle");
   const nav = document.getElementById("site-nav");
