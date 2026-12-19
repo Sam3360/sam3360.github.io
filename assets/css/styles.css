@@ -1,8 +1,8 @@
 /* ==========================================================================
    Samarth Chugh — portfolio
-   Concept: document markup. Redaction bars and a highlighter pen are the
-   only two "tools" the design uses, echoing SecretShield's job of finding
-   and covering secrets in code.
+   Concept: document markup. Redaction bars and a soft tint for "found"
+   text are the only two marking tools, echoing SecretShield's job of
+   finding and covering secrets in code. One muted teal accent adds emphasis.
    ========================================================================== */
 
 :root {
@@ -13,14 +13,18 @@
   --ink: #15181b;
   --muted: #565c63;
   --rule: #d3d5cf;
-  --mark: #f2e34a;
+  --mark: #d3e2dc;
   --on-mark: #15181b;
+  --accent: #2a6f68;
+  --on-accent: #ffffff;
   --redact: #15181b;
 
   --block-bg: #15181b;
   --block-ink: #f1f2ef;
   --block-muted: #a9afb5;
   --block-rule: #3a4046;
+  --block-accent: #7cc4b8;
+  --block-on-accent: #0f1113;
 
   --font: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
@@ -38,13 +42,18 @@
     --ink: #eceeea;
     --muted: #9ba1a8;
     --rule: #2a2e33;
-    --mark: #e8d93f;
+    --mark: #2a403b;
+    --on-mark: #eceeea;
+    --accent: #7cc4b8;
+    --on-accent: #0f1113;
     --redact: #eceeea;
 
     --block-bg: #eceeea;
     --block-ink: #15181b;
     --block-muted: #4a5057;
     --block-rule: #b9bdb6;
+    --block-accent: #2a6f68;
+    --block-on-accent: #ffffff;
   }
 }
 
@@ -154,7 +163,7 @@ button { font: inherit; color: inherit; }
 }
 .wordmark-glyph { width: 26px; height: 26px; }
 .g-bar { fill: var(--ink); }
-.g-mark { fill: var(--mark); stroke: var(--ink); stroke-width: 1; }
+.g-mark { fill: var(--accent); }
 
 .site-nav {
   display: flex;
@@ -168,8 +177,8 @@ button { font: inherit; color: inherit; }
   content: "";
   position: absolute;
   left: 0; right: 0; bottom: 0;
-  height: 3px;
-  background: var(--mark);
+  height: 2px;
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 200ms ease;
@@ -242,7 +251,7 @@ button { font: inherit; color: inherit; }
   text-decoration: none;
   transition: background 160ms ease, color 160ms ease;
 }
-.button:hover { background: var(--mark); color: var(--on-mark); }
+.button:hover { background: var(--accent); color: var(--on-accent); }
 
 /* Redaction demo ---------------------------------------------------------- */
 .demo {
@@ -488,13 +497,7 @@ html:not(.js) .demo-toggle { display: none; }
   line-height: 1;
   letter-spacing: -0.04em;
 }
-.motto span:last-child {
-  background-image: linear-gradient(var(--mark), var(--mark));
-  background-repeat: no-repeat;
-  background-position: 0 88%;
-  background-size: 100% 34%;
-  color: var(--ink);
-}
+.motto span:last-child { color: var(--accent); }
 
 /* Contact ----------------------------------------------------------------- */
 .contact { padding-block: 0 clamp(56px, 7vw, 96px); }
@@ -533,7 +536,11 @@ html:not(.js) .demo-toggle { display: none; }
   background-size: 0% 100%;
   background-position: 0 100%;
 }
-.contact-value:hover, .contact-value:focus-visible { background-size: 100% 100%; color: var(--on-mark); }
+.contact-value {
+  background-image: linear-gradient(var(--block-accent), var(--block-accent));
+  background-size: 0% 2px;
+}
+.contact-value:hover, .contact-value:focus-visible { background-size: 100% 2px; }
 .contact-block :focus-visible { outline-color: var(--block-ink); }
 
 .copy {
@@ -548,8 +555,32 @@ html:not(.js) .demo-toggle { display: none; }
   cursor: pointer;
   transition: background 160ms ease, color 160ms ease;
 }
-.copy:hover, .copy.is-done { background: var(--mark); border-color: var(--mark); color: var(--on-mark); }
+.copy:hover, .copy.is-done { background: var(--block-accent); border-color: var(--block-accent); color: var(--block-on-accent); }
 html:not(.js) .copy { display: none; }
+
+/* Floating Buy Me a Coffee button (restored from the original site) ------ */
+.coffee-link {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #26b0a1;
+  border-radius: 999px;
+  background: #26b0a1;
+  color: #10231f;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 2px 10px rgb(16 35 31 / 22%);
+  transition: transform 180ms ease, background 180ms ease;
+}
+.coffee-link:hover { transform: translateY(-2px); background: #3cc2b3; }
+.coffee-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* Footer ------------------------------------------------------------------ */
 .site-footer {
@@ -557,7 +588,7 @@ html:not(.js) .copy { display: none; }
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px 24px;
-  padding-block: 28px 40px;
+  padding-block: 28px 96px;
   border-top: 1px solid var(--rule);
   color: var(--muted);
   font-size: 0.9375rem;
@@ -623,6 +654,7 @@ html:not(.js) .copy { display: none; }
 }
 
 @media print {
+  .coffee-link,
   .site-header, .demo-toggle, .copy, .skip-link { display: none; }
   .section { border-top: 1px solid #000; }
   .contact-block { background: none; color: #000; border: 1px solid #000; }
