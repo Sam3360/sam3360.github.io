@@ -1,3 +1,4 @@
+```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -9,6 +10,7 @@
   <link rel="canonical" href="https://sam3360.github.io/sponsor">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F1F2EF">
+
   <script>
     (function () {
       var root = document.documentElement, theme = null;
@@ -22,17 +24,92 @@
       if (meta) meta.setAttribute("content", theme === "dark" ? "#0F1113" : "#F1F2EF");
     })();
   </script>
+
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Samarth Chugh">
   <meta property="og:title" content="Support My Work — Samarth Chugh">
   <meta property="og:description" content="Support Samarth Chugh's open-source projects, tools and learning through your preferred sponsorship platform.">
   <meta property="og:url" content="https://sam3360.github.io/sponsor">
+
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="/assets/css/styles.css">
+
+  <style>
+    /* Sponsorship button consistency */
+    .sponsor-action {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      min-height: 64px;
+      margin-top: auto;
+    }
+
+    .sponsor-button,
+    .sponsor-widget,
+    .sponsor-action > a {
+      width: 100%;
+      max-width: 240px;
+      height: 48px;
+      box-sizing: border-box;
+    }
+
+    .sponsor-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 16px;
+      text-align: center;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    /* External Buy Me a Tea widget */
+    .sponsor-widget {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: visible;
+    }
+
+    .sponsor-widget > * {
+      max-width: 100%;
+    }
+
+    .sponsor-widget iframe {
+      max-width: 100%;
+    }
+
+    /* Kulhad image button */
+    .sponsor-action > a {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .kulhad-button {
+      display: block;
+      width: 100%;
+      max-width: 240px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    @media (max-width: 480px) {
+      .sponsor-button,
+      .sponsor-widget,
+      .sponsor-action > a {
+        max-width: 100%;
+      }
+    }
+  </style>
 </head>
+
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -76,11 +153,15 @@
 
     <section class="sponsor-options wrap" aria-label="Sponsorship platforms">
       <div class="sponsor-grid">
+
         <article class="sponsor-card">
           <h2>GitHub Sponsors</h2>
           <p>Support my open-source work directly on GitHub.</p>
           <div class="sponsor-action">
-            <a class="sponsor-button" href="https://github.com/sponsors/Sam3360" target="_blank" rel="noopener noreferrer">♥ GitHub Sponsors<span class="visually-hidden"> (opens in a new tab)</span></a>
+            <a class="sponsor-button" href="https://github.com/sponsors/Sam3360" target="_blank" rel="noopener noreferrer">
+              ♥ GitHub Sponsors
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
           </div>
         </article>
 
@@ -88,7 +169,10 @@
           <h2>Buy Me a Coffee</h2>
           <p>A small coffee is a lovely way to encourage the projects I build.</p>
           <div class="sponsor-action">
-            <a class="sponsor-button" href="https://buymeacoffee.com/sam3360" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee<span class="visually-hidden"> (opens in a new tab)</span></a>
+            <a class="sponsor-button" href="https://buymeacoffee.com/sam3360" target="_blank" rel="noopener noreferrer">
+              ☕ Buy me a coffee
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
           </div>
         </article>
 
@@ -97,12 +181,7 @@
           <p>Use the official Buy Me a Tea widget to send your support.</p>
           <div class="sponsor-action">
             <div class="sponsor-widget">
-              <script
-                  src="https://buymeatea.in/embed.js"
-                  data-user="sam3360"
-                  data-style="tapri"
-                  data-size="md">
-              </script>
+              <script src="https://buymeatea.in/widget.js" data-user-id="sam3360" data-style="tapri" data-size="md"></script>
             </div>
           </div>
         </article>
@@ -116,6 +195,7 @@
             </a>
           </div>
         </article>
+
       </div>
     </section>
 
@@ -132,3 +212,4 @@
   <script src="/assets/js/main.js" defer></script>
 </body>
 </html>
+```
