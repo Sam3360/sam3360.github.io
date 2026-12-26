@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -37,7 +38,6 @@
   <link rel="stylesheet" href="/assets/css/styles.css">
 
   <style>
-    /* Consistent sponsorship buttons */
     .sponsor-action {
       display: flex;
       justify-content: center;
@@ -57,6 +57,8 @@
       height: 48px;
       box-sizing: border-box;
       border-radius: 8px;
+      font-weight: 600;
+      transition: background-color 180ms ease, transform 180ms ease;
     }
 
     .sponsor-action .sponsor-button {
@@ -65,8 +67,46 @@
       white-space: nowrap;
       text-decoration: none;
       gap: 8px;
+      border: 1px solid transparent;
     }
 
+    /* GitHub Sponsors - muted dusty pink */
+    .sponsor-card:nth-child(1) .sponsor-button {
+      background: #D986A5 !important;
+      color: #351522 !important;
+      border-color: #C87595 !important;
+    }
+
+    .sponsor-card:nth-child(1) .sponsor-button:hover {
+      background: #CC7596 !important;
+      transform: translateY(-2px);
+    }
+
+    /* Buy Me a Coffee - warm soft yellow */
+    .sponsor-card:nth-child(2) .sponsor-button {
+      background: #E5BD55 !important;
+      color: #392B0D !important;
+      border-color: #D4AA42 !important;
+    }
+
+    .sponsor-card:nth-child(2) .sponsor-button:hover {
+      background: #D9AF45 !important;
+      transform: translateY(-2px);
+    }
+
+    /* Buy Me a Tea - muted mustard */
+    .sponsor-card:nth-child(3) .sponsor-button {
+      background: #B99A3B !important;
+      color: #30250A !important;
+      border-color: #A98A30 !important;
+    }
+
+    .sponsor-card:nth-child(3) .sponsor-button:hover {
+      background: #A98A30 !important;
+      transform: translateY(-2px);
+    }
+
+    /* Kulhad - preserve original image branding */
     .sponsor-action .kulhad-link {
       overflow: hidden;
     }
@@ -76,6 +116,12 @@
       width: 100%;
       height: 48px;
       object-fit: contain;
+    }
+
+    .sponsor-action .sponsor-button:focus-visible,
+    .sponsor-action .kulhad-link:focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 4px;
     }
 
     @media (max-width: 480px) {
