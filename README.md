@@ -17,6 +17,7 @@ The portfolio presents my open-source projects (SecretShield, FlowForge, DevScop
 - **Responsive layout.** Works from small phones to wide desktops, with a collapsible menu on mobile.
 - **Accessible by default.** Semantic HTML, a skip link, visible keyboard focus, labelled controls, descriptive link text, and `prefers-reduced-motion` support.
 - **Search and sharing metadata.** Page title and description, canonical URL, Open Graph and Twitter cards, JSON-LD (`Person`), `robots.txt` and `sitemap.xml`.
+- **Sponsor page.** A dedicated page with four ways to support my work.
 - **Custom 404 page.**
 - **Copy-email button** and a floating Buy Me a Coffee link.
 
@@ -84,4 +85,4 @@ The workflow in `.github/workflows/deploy.yml` uploads the repository root as th
 - Portfolio: <https://sam3360.github.io>
 - GitHub: <https://github.com/Sam3360>
 - Contact page: <https://sam3360.github.io/ContactMe>
-- Support my work: <https://buymeacoffee.com/sam3360>
+- Support my work: <https://sam3360.github.io/sponsor>
