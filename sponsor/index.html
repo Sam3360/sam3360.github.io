@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -38,7 +37,7 @@
   <link rel="stylesheet" href="/assets/css/styles.css">
 
   <style>
-    /* Sponsorship button consistency */
+    /* Consistent sponsorship buttons */
     .sponsor-action {
       display: flex;
       justify-content: center;
@@ -48,62 +47,40 @@
       margin-top: auto;
     }
 
-    .sponsor-button,
-    .sponsor-widget,
-    .sponsor-action > a {
+    .sponsor-action .sponsor-button,
+    .sponsor-action .kulhad-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
       max-width: 240px;
       height: 48px;
       box-sizing: border-box;
+      border-radius: 8px;
     }
 
-    .sponsor-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 0 16px;
+    .sponsor-action .sponsor-button {
+      padding: 0 14px;
       text-align: center;
       white-space: nowrap;
       text-decoration: none;
+      gap: 8px;
     }
 
-    /* External Buy Me a Tea widget */
-    .sponsor-widget {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: visible;
-    }
-
-    .sponsor-widget > * {
-      max-width: 100%;
-    }
-
-    .sponsor-widget iframe {
-      max-width: 100%;
-    }
-
-    /* Kulhad image button */
-    .sponsor-action > a {
-      display: flex;
-      justify-content: center;
-      align-items: center;
+    .sponsor-action .kulhad-link {
       overflow: hidden;
     }
 
     .kulhad-button {
       display: block;
       width: 100%;
-      max-width: 240px;
       height: 48px;
       object-fit: contain;
     }
 
     @media (max-width: 480px) {
-      .sponsor-button,
-      .sponsor-widget,
-      .sponsor-action > a {
+      .sponsor-action .sponsor-button,
+      .sponsor-action .kulhad-link {
         max-width: 100%;
       }
     }
@@ -178,16 +155,12 @@
 
         <article class="sponsor-card">
           <h2>Buy Me a Tea</h2>
-          <p>Use Buy Me a Tea to send your support directly.</p>
+          <p>Send me a chai directly through UPI using Buy Me a Tea.</p>
           <div class="sponsor-action">
-          <div class="sponsor-widget">
-          <script
-              src="https://buymeatea.in/embed.js"
-              data-user="sam3360"
-              data-style="tapri"
-              data-size="md">
-          </script>
-          </div>
+            <a class="sponsor-button" href="https://buymeatea.in/sam3360" target="_blank" rel="noopener noreferrer">
+              🍵 Buy me a tea
+              <span class="visually-hidden"> (opens in a new tab)</span>
+            </a>
           </div>
         </article>
 
@@ -195,7 +168,7 @@
           <h2>Buy Me a Kulhad</h2>
           <p>Support me with a kulhad through the official Kulhad button.</p>
           <div class="sponsor-action">
-            <a href="https://kulhad.co/sam3360" target="_blank" rel="noopener noreferrer" aria-label="Buy me a kulhad (opens in a new tab)">
+            <a class="kulhad-link" href="https://kulhad.co/sam3360" target="_blank" rel="noopener noreferrer" aria-label="Buy me a kulhad (opens in a new tab)">
               <img class="kulhad-button" src="https://kulhad.co/api/button.png?text=Buy%20me%20a%20kulhad&amp;color=%238E3414" alt="Buy me a kulhad">
             </a>
           </div>
